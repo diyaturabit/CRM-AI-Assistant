@@ -1,0 +1,4 @@
+
+# SYNC_SERVICE_URL = "http://192.168.1.70:8000"
+
+PROJECT1_URL="http://192.168.1.70:5000"
