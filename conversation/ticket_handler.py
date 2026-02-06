@@ -25,7 +25,7 @@ async def handle_user_input(user_text: str):
 
     missing = missing_fields(ticket_context)
     if missing:
-        return
+        return ask_for_missing(missing)
 
     ticket_data = CreateTicketInput(
         email=ticket_context["email"],
@@ -34,7 +34,8 @@ async def handle_user_input(user_text: str):
         description=ticket_context.get("description")
     )
 
-    print("📡 Calling create_ticket_tool")
+    print(f"📡 Calling create_ticket_tool",ticket_data)
     await create_ticket_tool(ticket_data)
 
     ticket_context.clear()
+    return "🎉 Ticket created successfully!"

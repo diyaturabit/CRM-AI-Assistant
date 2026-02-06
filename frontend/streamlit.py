@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL = "http://192.168.1.70:5000/chat"
+API_URL = "http://192.168.1.70:5001/chat"
 
 st.set_page_config(page_title="AI Support Assistant")
 st.title("🧠 AI Support Assistant")
@@ -30,7 +30,7 @@ if user_input:
 
     # 2️⃣ Call backend
     try:
-        res = requests.post(API_URL, json={"message": user_input}, timeout=5)
+        res = requests.post(API_URL, json={"message": user_input}, timeout=30)
 
         if res.status_code == 200:
             bot_reply = res.json()["reply"]
